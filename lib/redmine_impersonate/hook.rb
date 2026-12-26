@@ -17,7 +17,7 @@ module RedmineImpersonate
       end
 
       # If user is impersonating, show message on the top
-      def view_layouts_base_html_head(context = {})
+      def view_layouts_base_body_top(context = {})
         session = context[:controller].session
 
         if session[:true_user_id]

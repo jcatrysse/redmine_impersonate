@@ -71,6 +71,16 @@ class ImpersonationTest < ActionDispatch::IntegrationTest
     assert_select '#impersonation-bar'
   end
 
+  test "impersonation bar opens the body and is not in the head" do
+    log_user('admin', 'admin')
+
+    post '/admin/impersonation', params: {user_id: User.find_by_login('jsmith').id}
+    follow_redirect!
+    head, body = response.body.split('</head>', 2)
+    assert_not_includes head, 'impersonation-bar'
+    assert_operator body.index('id="impersonation-bar"'), :<, body.index('id="wrapper"')
+  end
+
   test "impersonating user requiring twofa works" do
     log_user('admin', 'admin')
 
