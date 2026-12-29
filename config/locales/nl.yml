@@ -1,0 +1,4 @@
+# Dutch strings go here for Rails i18n
+nl:
+  notice_impersonating_user: Aangemeld als %{user}
+  button_impersonate: Aanmelden als
