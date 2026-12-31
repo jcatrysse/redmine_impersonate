@@ -60,6 +60,25 @@ class ImpersonationTest < ActionDispatch::IntegrationTest
     assert_select '#impersonate'
   end
 
+  test "impersonate link for a saved user only" do
+    log_user('admin', 'admin')
+
+    get '/users/new'
+    assert_response :success
+    assert_select '#impersonate', false
+
+    post '/users', params: {user: {login: '', firstname: 'New', lastname: 'User', mail: 'new.user@example.net'}}
+    assert_response :success
+    assert_select '#errorExplanation'
+    assert_select '#impersonate', false
+
+    # a refused edit is about a saved user
+    put "/users/#{User.find_by_login('jsmith').id}", params: {user: {firstname: ''}}
+    assert_response :success
+    assert_select '#errorExplanation'
+    assert_select '#impersonate'
+  end
+
   test "impersonating user as admin" do
     log_user('admin', 'admin')
 

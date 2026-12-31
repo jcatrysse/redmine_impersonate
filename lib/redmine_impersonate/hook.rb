@@ -39,7 +39,7 @@ module RedmineImpersonate
         session = context[:controller].session
 
         return if !User.current.admin? || user == User.current || !user.active? || session[:true_user_id]
-        return if context[:controller].action_name == 'new'
+        return if user.new_record?
 
         # Redmine 7 draws icons as SVG sprites, older versions use the icon-* CSS class
         view = context[:hook_caller]
